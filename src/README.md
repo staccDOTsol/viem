@@ -51,6 +51,19 @@
 
 <br>
 
+## Holosol x402 v2 SuperRPC Transport (Fork)
+
+Branch `feat/holosol-x402-transport` adds `holosolHttp(chain, config)` with native HTTP `402 PAYMENT-REQUIRED` x402 v2 negotiation and `PAYMENT-RESPONSE` session reuse across all 13 Holosol EVM chains (`https://holosol.xyz/evm/{chain}`: `ethereum`, `base`, `arbitrum`, `optimism`, `polygon`, `avalanche`, `bnb`, `monad`, `sei`, `xlayer`, `hyperevm`, `elysium`, and `robinhood` / `4663`).
+
+```ts
+import { createPublicClient, holosolHttp } from 'viem'
+
+const client = createPublicClient({ transport: holosolHttp('base', { payHandler }) })
+const blockNumber = await client.getBlockNumber()
+```
+
+Accepts chain slug (`'robinhood'`), numeric chain ID (`4663`), or a viem `Chain` object (`base`).
+
 ## Features
 
 - Abstractions over the [JSON-RPC API](https://ethereum.org/en/developers/docs/apis/json-rpc/) to make your life easier
