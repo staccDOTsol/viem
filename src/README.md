@@ -64,6 +64,27 @@ const blockNumber = await client.getBlockNumber()
 
 Accepts chain slug (`'robinhood'`), numeric chain ID (`4663`), or a viem `Chain` object (`base`).
 
+### Zero-Fork / Zero-SDK Drop-In Options (Stock `viem`)
+
+```bash
+# 1. Zero-SDK plain URL (mint via POST https://holosol.xyz/x402/claim, pass to stock http()):
+curl -sS -X POST https://holosol.xyz/x402/claim \
+  -H 'Content-Type: application/json' \
+  -d '{"chain":"base","txHash":"0x<confirmed_tx_hash>"}'
+# -> createPublicClient({ transport: http('https://holosol.xyz/s/<token>/evm/base') })
+
+# 2. Local x402 RPC bridge (Node 20+, zero npm install; exposes http://127.0.0.1:8545/<chain>):
+curl -fsSL https://holosol.xyz/proxy.mjs | node --input-type=module
+
+# 3. Hosted zero-dep fetch drop-in for Node 20+ / Bun:
+curl -fsSL https://holosol.xyz/fetch.mjs -o holosol-fetch.mjs
+```
+
+### Live Verification: Holosol Pulse & HX402
+
+- **Live Telemetry & Honest PMF**: [https://holosol.xyz/pulse](https://holosol.xyz/pulse) (`GET https://holosol.xyz/pulse/api/snapshot`)
+- **HX402 Token-2022 Genesis Mint**: `CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D` (`curl -sS https://holosol.xyz/api/x402/t22/CbVwNM5WuBhrGbZTc1Yfxy8Ec2r85trYznuZe4uJb24D`)
+
 ## Features
 
 - Abstractions over the [JSON-RPC API](https://ethereum.org/en/developers/docs/apis/json-rpc/) to make your life easier
